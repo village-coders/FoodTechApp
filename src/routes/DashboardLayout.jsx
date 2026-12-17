@@ -1,12 +1,14 @@
 import React from 'react';
 import { Outlet, NavLink } from 'react-router-dom';
 import AppHeader from '../components/AppHeader';
+import PwaManager from '../components/PwaManager';
 import { PackagePlus, Layers } from 'lucide-react';
 
 export default function DashboardLayout() {
   return (
     <>
       <AppHeader title="Food Technologies App" />
+      <PwaManager appName="HFA Food Tech" />
       <div className="app-content">
         <Outlet />
       </div>
