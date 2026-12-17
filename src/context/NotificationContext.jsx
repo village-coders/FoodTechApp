@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { AuthContext } from './AuthContext';
 import { getNotifications, markNotificationRead, markAllNotificationsRead } from '../api/notifications';
 import { getAddOns } from '../api/addOns';
+import { subscribeToWebPush } from '../lib/push';
 
 export const NotificationContext = createContext(null);
 
@@ -151,6 +152,9 @@ export function NotificationProvider({ children }) {
 
     setLoading(true);
     fetchAll();
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      subscribeToWebPush('Food Tech App');
+    }
 
     const interval = setInterval(fetchAll, 25000);
     const onFocus = () => fetchAll();
@@ -193,6 +197,10 @@ export function NotificationProvider({ children }) {
     if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
     const perm = await Notification.requestPermission();
     setDeviceAlertPermission(perm);
+    if (perm === 'granted') {
+      await subscribeToWebPush('Food Tech App');
+      showDeviceNotification('Push Notifications Enabled', 'You will now receive instant HFA Food Tech alerts even when the app is closed.', '/');
+    }
     return perm;
   };
 

@@ -8,7 +8,7 @@ export default function DashboardLayout() {
   return (
     <>
       <AppHeader title="Food Technologies App" />
-      <PwaManager appName="HFA Food Tech" />
+      <PwaManager appName="HFA Food Tech" showPushPrompt />
       <div className="app-content">
         <Outlet />
       </div>
