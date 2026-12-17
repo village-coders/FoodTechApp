@@ -133,6 +133,13 @@ export function NotificationProvider({ children }) {
       setNotifications(notifList);
       setUnreadCount(serverUnread);
       setTodoItems(todos);
+
+      const totalCount = serverUnread + todos.length;
+      if (totalCount > 0) {
+        navigator.setAppBadge?.(totalCount).catch?.(() => {});
+      } else {
+        navigator.clearAppBadge?.().catch?.(() => {});
+      }
     } catch {
       // ignore
     } finally {
